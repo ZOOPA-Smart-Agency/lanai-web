@@ -1,0 +1,100 @@
+/* ============================================================
+   LANAI · TOKENS DE MARCA (los "ladrillos" base del diseño)
+   ------------------------------------------------------------
+   Aquí viven las decisiones de marca: colores, tipografías,
+   medidas y espacios. Cualquier página que enlace este archivo
+   hereda automáticamente el aspecto LANAI.
+
+   Cómo usarlo en un HTML:
+     <link rel="stylesheet" href="css/tokens.css">
+   ============================================================ */
+
+/* Aktiv Grotesk — fuente de marca para el texto (archivos locales en web/fonts).
+   Las rutas son relativas a este CSS (que vive en /css), por eso ../fonts/ */
+@font-face{ font-family:'Aktiv Grotesk'; src:url('../fonts/AktivGrotesk-Light.woff2') format('woff2'); font-weight:300; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Aktiv Grotesk'; src:url('../fonts/AktivGrotesk-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Aktiv Grotesk'; src:url('../fonts/AktivGrotesk-Italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face{ font-family:'Aktiv Grotesk'; src:url('../fonts/AktivGrotesk-Medium.woff2') format('woff2'); font-weight:500; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Aktiv Grotesk'; src:url('../fonts/AktivGrotesk-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+
+:root{
+  /* ---------- COLOR ---------- */
+  /* Neutros */
+  --white:      #F9F9F9;   /* fondo general (blanco roto) */
+  --bg:         #F9F9F9;   /* alias de fondo de página */
+  --ink:        #202020;   /* tinta: negro de marca para texto y fondos oscuros */
+  --text:       #202020;   /* color de texto por defecto */
+  --muted:      #646464;   /* texto secundario / apoyo */
+  --gray-light: #A7A7A7;   /* gris claro: metadatos sobre fondo oscuro */
+  --gray-dark:  #333333;   /* gris oscuro: rellenos sutiles */
+  --neutral:    #ECECEC;   /* gris muy claro: fondos de sección y tarjetas */
+  --line:       rgba(32,32,32,.14);  /* líneas divisorias finas */
+
+  /* Naranjas (color de acento de la marca) */
+  --orange:       #EA4A26;  /* naranja principal (botones, acentos) */
+  --orange-light: #F16001;  /* naranja claro */
+  --orange-deep:  #C10801;  /* rojo-naranja profundo (fondos intensos) */
+
+  /* Degradado característico de marca (negro → rojo → naranja → arena) */
+  --grad: linear-gradient(135deg, #000000 0%, #C10801 42%, #F16001 75%, #D9C3AB 100%);
+
+  /* ---------- TIPOGRAFÍA ---------- */
+  --sans: 'Aktiv Grotesk', system-ui, -apple-system, Arial, sans-serif;  /* texto corrido (fuente de marca) */
+  --mono: 'Space Mono', ui-monospace, monospace;                 /* titulares y etiquetas */
+
+  /* Escala de tamaños de texto (fluida: se adapta al ancho de pantalla) */
+  --fs-hero:    clamp(40px, 7.5vw, 108px); /* titular gigante del hero */
+  --fs-display: clamp(40px, 5vw, 64px);    /* números y nombres de capítulo */
+  --fs-h2:      clamp(24px, 3vw, 42px);    /* titulares de sección */
+  --fs-h3:      clamp(28px, 3.4vw, 46px);  /* subtítulos */
+  --fs-lede:    clamp(20px, 2.2vw, 30px);  /* párrafo destacado de entrada */
+  --fs-body:    16px;                      /* texto normal */
+  --fs-small:   15px;                      /* texto pequeño */
+  --fs-meta:    12px;                      /* etiquetas en Space Mono (mono) */
+
+  /* ---------- LAYOUT Y ESPACIO ---------- */
+  --maxw: 1280px;                       /* ancho máximo del contenido */
+  --pad:  clamp(18px, 4vw, 48px);       /* margen lateral fluido */
+
+  /* Escala de espaciado (para huecos y separaciones coherentes) */
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+
+  /* ---------- OTROS ---------- */
+  --radius: 0px;                        /* esquinas: la marca usa ángulos rectos */
+  --transition: .2s ease;               /* velocidad estándar de animaciones */
+}
+
+/* ------------------------------------------------------------
+   BASE: reglas mínimas que aplican a toda la página
+   ------------------------------------------------------------ */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{ color:inherit; text-decoration:none; }
+img,svg,video{ display:block; max-width:100%; }
+
+/* Utilidades reutilizables */
+.mono{
+  font-family:var(--mono);
+  font-size:var(--fs-meta);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding-left:var(--pad);
+  padding-right:var(--pad);
+}

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lorem Ipsum Report 2026</title>
+  <meta name="description" content="Maqueta de referencia — estructura de stateofaidesign.com con marca LANAI." />
+
+  <!-- Tipografías LANAI: Space Mono (titulares, Google) + Aktiv Grotesk (texto, local en web/fonts vía tokens.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tokens de marca LANAI (colores, tipografías, medidas) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+
+  <style>
+    /* ============================================================
+       Los TOKENS de marca (colores, tipografías, medidas) y la base
+       (reset, .mono, .wrap) ahora viven en css/tokens.css, enlazado
+       arriba. Aquí queda solo el CSS propio de ESTA página.
+       ============================================================ */
+
+    /* Titulares en Space Mono */
+    .hero h1, .intro-head h2, .about .lede, .quote blockquote,
+    .chapter .num, .chapter .cname, .chapter h3,
+    .cases .head h2, .method h2, .stat .num, .method .m .num, .endmark .big{
+      font-family:var(--mono); letter-spacing:-.02em;
+    }
+
+    /* ============================================================ HEADER */
+    header{ position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; align-items:stretch; height:54px; background:transparent; }
+    header .logo{ display:flex; align-items:center; background:var(--ink); padding:0 20px; }
+    header .logo .logo-mark{ height:20px; width:auto; fill:#fff; }
+    header .cta-bar{ display:flex; align-items:center; gap:10px; background:var(--orange); color:var(--ink);
+      padding:0 22px; font-size:15px; font-weight:500; cursor:pointer; }
+    header .cta-bar .plus{ font-size:18px; }
+    header .spacer{ flex:1; }
+    header nav{ display:flex; align-items:center; gap:40px; padding:0 var(--pad);
+      transition:opacity .3s ease, transform .3s ease; }
+    /* al hacer scroll hacia abajo, el menú desaparece */
+    header nav.hidden{ opacity:0; transform:translateY(-8px); pointer-events:none; }
+    header nav a{ font-size:15px; display:flex; align-items:center; gap:8px; }
+    header nav a:hover{ opacity:.5; }
+    header nav a .plus{ font-size:17px; }
+    @media (max-width:820px){ header nav{ gap:18px; padding:0 16px; } }
+
+    /* ============================================================ HERO (banner banda + titular) */
+    .hero{ position:relative; height:100svh; display:flex; flex-direction:column; padding-top:54px; }
+    .hero .banner{ position:relative; height:clamp(300px,42vh,460px); overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--orange-deep) url("img/gradient.svg") center/cover no-repeat; }
+    .hero .banner .logo-anim{ position:relative; z-index:2; width:min(40vw,440px); height:auto; }
+    .hero .lower{ flex:1; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end; gap:24px;
+      padding:clamp(16px,3vh,32px) var(--pad) clamp(40px,8vh,90px); }
+    .hero .kicker{ font-size:clamp(15px,1.5vw,18px); max-width:24ch; align-self:flex-start; }
+    .hero h1{ font-weight:500; line-height:1.04; font-size:clamp(26px,3.5vw,52px); text-align:center; text-wrap:balance; }
+    .hero .scroll{ display:flex; justify-content:space-between; align-items:center;
+      padding:clamp(24px,4vh,40px) var(--pad) 22px; color:var(--muted); }
+    .hero .scroll .dot{ animation:bob 1.8s ease-in-out infinite; font-size:16px; }
+    @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
+    @media (max-width:820px){
+      .hero .banner .logo-anim{ width:62vw; }
+    }
+
+    /* ============================================================ MARQUEE DE LOGOS (cinta en movimiento) */
+    .logos-marquee{ overflow:hidden; background:#fff; padding:clamp(40px,7vh,80px) 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .logos-marquee .track{ display:flex; width:max-content; animation:marquee 28s linear infinite; }
+    .logos-marquee .track img{ height:clamp(44px,5.5vw,72px); width:auto; display:block; margin-right:clamp(60px,9vw,140px); }
+    @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+    @media (prefers-reduced-motion:reduce){ .logos-marquee .track{ animation:none; } }
+    /* muro de logos de marca: cuadrados pegados, bucle infinito sin huecos */
+    .logo-wall{ overflow:hidden; margin-bottom:clamp(50px,9vh,110px); }
+    .logo-wall .lw-track{ display:flex; width:max-content; animation:logowall 70s linear infinite; }
+    .logo-wall .lw-track img{ height:clamp(96px,11vw,150px); width:auto; display:block; margin:0; }
+    .logo-wall:hover .lw-track{ animation-play-state:paused; }
+    @keyframes logowall{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+    @media (prefers-reduced-motion:reduce){ .logo-wall .lw-track{ animation:none; } }
+
+    /* ============================================================ INFLECTION (imagen 3/4 izquierda + columna 1/4 con 6 tarjetas)
+       Pista alta. Dentro, un contenedor sticky ocupa la pantalla:
+       - imagen a la izquierda (75%)
+       - columna derecha (25%) con 6 tarjetas apiladas que entran desde la derecha;
+         las 4 primeras alineadas a la izquierda, las 2 últimas a la derecha */
+    .inflection{ position:relative; height:260vh; }
+    .inflection .sticky{ position:sticky; top:clamp(54px,8vh,64px); height:calc(100svh - clamp(54px,8vh,64px)); overflow:hidden; }
+    .inflection .photo{ position:absolute; inset:0; overflow:hidden; background:#e9e6e2; }
+    .inflection .photo img{ width:100%; height:100%; object-fit:cover;
+      transform-origin:left center; will-change:transform; }
+    /* cluster derecho que entra desde la derecha: [columna de 4 tarjetas][columna de 2 tarjetas] */
+    .inflection .stats{ position:absolute; top:0; right:0; height:100%;
+      display:flex; transform:translateX(110%); will-change:transform; }
+    /* columna de 4 tarjetas (a la izquierda del cluster) */
+    .inflection .col4{ width:240px; display:flex; flex-direction:column; }
+    .inflection .col4 .mini{ flex:1; display:flex; flex-direction:column; justify-content:flex-start;
+      padding:clamp(18px,1.4vw,26px); }
+    .inflection .col4 .mini .num{ font-family:var(--mono); font-weight:500; font-size:clamp(40px,3.4vw,64px); line-height:1; display:flex; align-items:baseline; }
+    .inflection .col4 .mini .num .plus{ font-size:.5em; margin-right:2px; }
+    .inflection .col4 .mini p{ margin-top:8px; font-size:12px; line-height:1.35; }
+    .inflection .col4 .mini--1{ background:var(--white); color:var(--ink); }
+    .inflection .col4 .mini--2{ background:var(--neutral); color:var(--ink); }
+    .inflection .col4 .mini--3{ background:var(--gray-dark); color:var(--white); }
+    .inflection .col4 .mini--4{ background:var(--ink); color:var(--white); }
+    /* columna de 2 tarjetas (900+/25+) a la derecha del todo */
+    .inflection .col2{ width:25vw; min-width:320px; display:flex; flex-direction:column; }
+    .stat{ flex:1; display:flex; flex-direction:column; justify-content:flex-start;
+      padding:clamp(28px,2.2vw,44px); }
+    .stat--orange{ background:var(--orange); color:var(--ink); }
+    .stat--neutral{ background:var(--neutral); color:var(--ink); }
+    .stat .num{ font-family:var(--mono); font-weight:500; font-size:clamp(40px,4vw,72px); line-height:1; display:flex; align-items:baseline; }
+    .stat .num .plus{ font-size:.5em; margin-left:2px; }
+    .stat p{ margin-top:16px; font-size:14px; line-height:1.4; max-width:22ch; }
+    /* tarjetas grandes con texto: frase principal grande+negrita, secundaria pequeña */
+    .stat .stat-lead{ margin:0; font-weight:700; font-size:clamp(22px,2vw,32px); line-height:1.18; max-width:18ch; }
+    .stat .stat-sub{ margin-top:18px; font-weight:400; font-size:clamp(14px,1vw,16px); line-height:1.5; max-width:26ch; }
+    @media (max-width:820px){
+      .inflection{ height:auto; }
+      .inflection .sticky{ position:static; height:auto; }
+      .inflection .photo{ position:relative; width:100%; aspect-ratio:4/3; }
+      .inflection .stats{ position:relative; flex-direction:column; transform:none !important; }
+      .inflection .col4{ width:100%; flex-direction:row; height:120px; }
+      .inflection .col2{ width:100%; }
+      .stat{ min-height:220px; }
+    }
+
+    /* ============================================================ ABOUT */
+    .about{ padding:clamp(60px,10vh,120px) 0; border-top:1px solid var(--line); }
+    .about .grid{ display:grid; grid-template-columns:1fr 1.4fr; gap:60px; align-items:start; }
+    .about .lede{ font-size:clamp(20px,2.2vw,30px); font-weight:500; line-height:1.3; }
+    .about .cols{ columns:2 240px; column-gap:40px; }
+    .about .cols p{ color:#333; font-size:15px; line-height:1.6; margin-bottom:18px; break-inside:avoid; }
+    .about .cols a{ text-decoration:underline; text-underline-offset:3px; }
+    @media (max-width:820px){ .about .grid{ grid-template-columns:1fr; gap:30px; } .about .cols{ columns:1; } }
+
+    /* ============================================================ QUOTE */
+    /* ===== QUOTE como CARRUSEL: imagen cuadrada izq + cita der, cambian juntas ===== */
+    .quote{ display:grid; grid-template-columns:1fr 1fr; align-items:stretch; position:relative; }
+    /* panel izquierdo cuadrado: la imagen llena el panel entera, sin recortes */
+    .quote .left{ background:var(--ink); position:relative; overflow:hidden; aspect-ratio:1/1; }
+    .quote .left .qslide{ position:absolute; inset:0; opacity:0; transition:opacity .6s ease; }
+    .quote .left .qslide.active{ opacity:1; }
+    .quote .left .qslide img{ width:100%; height:100%; object-fit:contain; object-position:center; }
+    /* foto de fundadores que llena el cuadro (recorta para encajar) */
+    .quote .left .qslide img.qphoto{ object-fit:cover; }
+    /* logo pequeño de la marca sobre la foto */
+    .quote .left .qslide .qlogo{ position:absolute; left:clamp(16px,2vw,28px); bottom:clamp(16px,2vw,28px);
+      width:clamp(72px,9vw,112px); height:auto; z-index:2; }
+    /* panel derecho: cita + autor, también en slides */
+    .quote .right{ background:var(--neutral); color:var(--ink); position:relative;
+      padding:clamp(28px,4vw,56px); display:flex; flex-direction:column; justify-content:flex-start; }
+    .quote .right .qtext{ position:absolute; inset:0; padding:clamp(28px,4vw,56px);
+      display:flex; flex-direction:column; justify-content:flex-start;
+      opacity:0; transition:opacity .6s ease; pointer-events:none; }
+    .quote .right .qtext.active{ opacity:1; pointer-events:auto; }
+    .quote blockquote{ font-weight:500; line-height:1.08; font-size:clamp(26px,3.6vw,52px); max-width:22ch; margin:0; }
+    .quote .right .who{ margin-top:28px; }
+    .quote .right .who b{ font-weight:600; font-size:16px; display:block; }
+    .quote .right .who span{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    /* --- Ficha de empresa (estilo referencia: título + datos + cita) --- */
+    .quote .right .qtext.company{ overflow-y:auto; padding:clamp(22px,2.8vw,40px); justify-content:flex-start; }
+    .qcard .qc-title{ font-family:var(--mono); letter-spacing:-.02em; font-weight:500;
+      font-size:clamp(26px,2.6vw,36px); line-height:1; }
+    .qcard .qc-desc{ font-size:clamp(13px,1vw,15px); line-height:1.45; max-width:44ch; margin-top:12px; }
+    .qcard .qc-label{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--muted); margin-top:18px; }
+    .qcard .qc-list{ margin-top:8px; }
+    .qcard .qc-list .row{ display:flex; align-items:baseline; gap:14px; padding:5px 0;
+      border-bottom:1px solid rgba(32,32,32,.16); }
+    .qcard .qc-list .row .k{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--muted); min-width:80px; }
+    .qcard .qc-list .row .v{ font-size:14px; }
+    .qcard .qc-quote{ font-family:var(--sans); font-style:italic; font-weight:400; letter-spacing:normal;
+      font-size:clamp(14px,1.05vw,16px); line-height:1.5; margin-top:16px; max-width:none; }
+    /* flechas de navegación */
+    .quote .qnav{ position:absolute; right:clamp(20px,3vw,40px); bottom:clamp(20px,3vw,40px); z-index:5; display:flex; gap:14px; }
+    .quote .qnav button{ width:46px; height:46px; border:1px solid var(--ink); background:transparent; color:var(--ink);
+      border-radius:50%; cursor:pointer; font-size:18px; line-height:1; transition:background .2s,color .2s; }
+    .quote .qnav button:hover{ background:var(--ink); color:var(--white); }
+    @media (max-width:820px){
+      .quote{ grid-template-columns:1fr; }
+      .quote .right{ min-height:340px; }
+    }
+
+    /* ============================================================ CHAPTERS (apilado sticky) */
+    .stack{ position:relative; }
+    /* Título fijo de la sección que permanece arriba mientras pasan los capítulos */
+    .thesis-head, .portfolio-head, .team-head, .about-head{ position:sticky; top:0; z-index:60; height:clamp(54px,8vh,64px);
+      background:var(--ink); color:var(--white); display:flex; align-items:center; justify-content:center; }
+    .portfolio-head{ background:var(--orange); color:var(--ink); }
+    .team-head{ background:var(--muted); color:var(--white); }   /* gris medio */
+    .about-head{ background:var(--neutral); color:var(--ink); }  /* gris claro */
+    .thesis-head .wrap, .portfolio-head .wrap, .team-head .wrap, .about-head .wrap{ width:100%; text-align:center; }
+    .thesis-head h2, .portfolio-head h2, .team-head h2, .about-head h2{ font-family:var(--mono); font-weight:500; letter-spacing:.02em; text-transform:uppercase;
+      font-size:clamp(13px,1.4vw,16px); line-height:1; }
+    .chapter{ position:sticky; top:clamp(54px,8vh,64px); min-height:100svh; border-top:1px solid var(--ink);
+      padding:clamp(50px,7vh,80px) 0 clamp(60px,9vh,110px); display:flex; align-items:center; }
+    .chapter > .wrap{ width:100%; }
+    .chapter.tools{ background:var(--orange); }
+    .chapter.craft{ background:var(--ink); color:var(--white); }
+    .chapter.craft .desc{ color:rgba(255,255,255,.8); }
+    .chapter.craft ul li{ border-bottom-color:rgba(255,255,255,.22); }
+    .chapter.teams{ background:var(--neutral); }
+    /* rejilla 2 columnas; cada columna es flex en vertical para separar arriba/abajo */
+    .chapter .grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,5vw,80px); align-items:start; }
+    .chapter .col{ display:flex; flex-direction:column; }
+    .chapter .num{ font-weight:500; font-size:clamp(40px,5vw,64px); line-height:1; }
+    .chapter .cname{ font-weight:500; font-size:clamp(40px,5vw,64px); line-height:1; }
+    /* hueco invisible en la columna derecha para alinear el texto con el top de la imagen */
+    .chapter .spacer{ visibility:hidden; }
+    /* la imagen va justo debajo del título; el texto arranca a su misma altura */
+    .chapter .cimg{ margin-top:clamp(30px,5vh,60px); aspect-ratio:4/3; overflow:hidden; background:rgba(0,0,0,.06); }
+    .chapter .cimg img{ width:100%; height:120%; object-fit:cover; will-change:transform; }
+    .chapter h3{ font-weight:500; font-size:clamp(28px,3.4vw,46px); line-height:1.05; }
+    /* el texto se alinea por arriba con la imagen */
+    .chapter .desc{ font-size:15px; line-height:1.6; max-width:46ch; margin-top:clamp(30px,5vh,60px); color:#1a1a1a; }
+    /* el bloque "in this chapter + lista" se empuja al fondo de la columna derecha */
+    .chapter .ch-list{ margin-top:auto; }
+    .chapter .cover{ margin-bottom:18px; opacity:.75; }
+    .chapter ul{ list-style:none; }
+    .chapter ul li{ padding:14px 0; border-bottom:1px solid rgba(0,0,0,.22); font-size:15px; }
+    .chapter ul li:first-child{ border-top:1px solid rgba(0,0,0,.22); }
+    /* botón: barra negra a TODO el ancho de la sección, esquinas rectas,
+       texto izq + flecha pegada al margen derecho */
+    .chapter .read{ width:100%; margin-top:clamp(40px,6vh,72px);
+      display:flex; align-items:center; justify-content:space-between;
+      background:var(--ink); color:#fff; border-radius:0; padding:26px 30px; font-size:16px; transition:opacity .2s; }
+    .chapter .read:hover{ opacity:.88; }
+    .chapter .read .arrow{ font-size:22px; }
+    .chapter.craft .read{ background:var(--orange); }
+    @media (max-width:820px){ .chapter .grid{ grid-template-columns:1fr; gap:26px; } .chapter .cname{ margin-bottom:24px; } }
+
+    /* ============================================================ CASE STUDIES (slider) */
+    .cases{ padding:clamp(30px,5vh,56px) 0 clamp(70px,12vh,150px); overflow:hidden; }
+    .cases .tag{ color:var(--muted); margin-bottom:18px; }
+    .cases .head{ display:flex; flex-direction:column; align-items:center; text-align:center;
+      gap:clamp(24px,4vh,40px); margin-bottom:clamp(22px,3.5vh,40px); }
+    .cases .head h2{ font-weight:500; line-height:1.1; font-size:clamp(24px,3vw,42px); max-width:34ch; margin:0 auto; }
+    .cases .nav{ display:flex; gap:18px; font-size:24px; }
+    .cases .nav button{ background:none; border:none; cursor:pointer; color:var(--ink); transition:opacity .2s; line-height:1; }
+    .cases .nav button:hover{ opacity:.45; }
+    .cases .nav button:disabled{ opacity:.25; cursor:default; }
+    .case-track{ display:flex; gap:16px; overflow-x:auto; scroll-behavior:smooth; scroll-snap-type:x mandatory;
+      padding-left:var(--pad); padding-right:var(--pad);
+      margin-left:calc(var(--pad)*-1); margin-right:calc(var(--pad)*-1); scrollbar-width:none; }
+    .case-track::-webkit-scrollbar{ display:none; }
+    .case{ flex:0 0 calc((100% - 3*16px)/4); scroll-snap-align:start; }
+    .case .ph{ aspect-ratio:1/1; overflow:hidden; background:#1a1a1a; position:relative; }
+    .case .ph img{ width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.03); }
+    .case .soon{ position:absolute; top:12px; left:12px; font-family:var(--mono); font-size:10px; letter-spacing:.04em; color:#fff; }
+    .case .bar{ height:7px; background:var(--orange); }
+    .case .co{ font-weight:500; font-size:17px; margin:14px 0 6px; }
+    .case .q{ font-size:13px; line-height:1.45; color:var(--muted); min-height:36px; }
+    .case .get{ margin-top:16px; padding-top:12px; border-top:1px solid var(--ink);
+      display:flex; align-items:center; justify-content:space-between; font-size:13px; }
+    .case .get:hover{ opacity:.55; }
+    @media (max-width:820px){ .case{ flex:0 0 76%; } }
+
+    /* ============================================================ METHODOLOGY */
+    .method{ padding:clamp(60px,10vh,120px) 0; border-top:1px solid var(--line); }
+    .method .tag{ color:var(--muted); margin-bottom:24px; }
+    .method h2{ font-weight:500; font-size:clamp(22px,3vw,40px); margin-bottom:clamp(40px,7vh,80px); }
+    .method .row{ display:grid; grid-template-columns:repeat(3,1fr); }
+    .method .m{ border-top:1px solid var(--ink); padding-top:18px; padding-right:20px; }
+    .method .m .num{ font-weight:500; font-size:clamp(40px,6vw,80px); line-height:1; display:flex; align-items:baseline; }
+    .method .m .num .plus{ font-size:.4em; margin-left:2px; color:var(--orange); }
+    .method .m p{ color:var(--muted); margin-top:12px; font-size:14px; }
+    @media (max-width:680px){ .method .row{ grid-template-columns:1fr; gap:24px; } }
+
+    /* ============================================================ END + FOOTER */
+    .endmark{ position:relative; background:var(--ink); color:#f4f1ec; padding:clamp(50px,8vh,90px) 0 40px; overflow:hidden; isolation:isolate; }
+    /* Vídeo de fondo: cubre todo el footer, por detrás de todo */
+    .endmark .bg-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    /* Capa de cristal: desenfoca el vídeo y añade un velo translúcido (glassmorphism) */
+    .endmark .glass{ position:absolute; inset:0; z-index:1;
+      backdrop-filter:blur(18px) saturate(120%); -webkit-backdrop-filter:blur(18px) saturate(120%);
+      background:linear-gradient(180deg, rgba(32,32,32,.45) 0%, rgba(32,32,32,.62) 100%);
+      border-top:1px solid rgba(255,255,255,.12); }
+    /* El contenido va por encima del cristal */
+    .endmark .wrap{ position:relative; z-index:2; }
+    .endmark .big{ display:flex; padding:clamp(20px,4vw,40px) 0; }
+    .endmark .big .big-mark{ width:min(100%,1000px); height:auto; fill:#f4f1ec; }
+    /* ---- Footer en columnas divididas por líneas finas ---- */
+    .endmark .fgrid{ display:grid; grid-template-columns:0.9fr 1.1fr 1fr; }
+    .endmark .fcol{ border-left:1px solid rgba(255,255,255,.20);
+      padding:clamp(28px,3.5vw,52px) clamp(22px,2.6vw,40px); }
+    .endmark .fcol:first-child{ border-left:none; padding-left:0; }
+    /* Isotipo vertical (lado izquierdo) */
+    .endmark .fisotipo{ height:clamp(120px,15vw,180px); width:auto; fill:#f4f1ec; }
+    /* Encabezado de columna */
+    .endmark .fcol h4{ font-family:var(--mono); font-size:11px; text-transform:uppercase;
+      letter-spacing:.08em; color:#b9b3ab; margin-bottom:clamp(22px,3vh,34px); }
+    /* Iconos sociales */
+    .endmark .socials{ display:flex; gap:20px; margin-bottom:22px; }
+    .endmark .socials a{ display:inline-flex; align-items:center; justify-content:center;
+      color:#f4f1ec; transition:.2s ease; }
+    .endmark .socials a:hover{ color:var(--orange); }
+    .endmark .socials svg{ width:22px; height:22px; fill:currentColor; }
+    .endmark .or{ font-family:var(--mono); font-size:12px; text-transform:uppercase;
+      letter-spacing:.08em; color:#b9b3ab; margin:6px 0 14px; }
+    .endmark .email{ display:inline-block; font-size:clamp(18px,1.8vw,24px); color:#f4f1ec; transition:.2s ease; }
+    .endmark .email:hover{ color:var(--orange); }
+    .endmark .submit-deck{ display:inline-flex; align-items:center; gap:10px; margin-top:24px;
+      background:#f4f1ec; color:var(--ink); padding:14px 22px; font-size:15px; font-weight:500;
+      cursor:pointer; transition:opacity .2s ease; }
+    .endmark .submit-deck:hover{ opacity:.85; }
+    .endmark .submit-deck .plus{ font-size:18px; line-height:1; }
+    .endmark .fcol .nav-list a{ display:block; padding:7px 0; font-size:15px; opacity:.9; }
+    .endmark .fcol .nav-list a:hover{ opacity:.5; color:var(--orange); }
+    @media (max-width:780px){
+      .endmark .fgrid{ grid-template-columns:1fr; }
+      .endmark .fcol{ border-left:none; border-top:1px solid rgba(255,255,255,.20); }
+      .endmark .fcol:first-child{ border-top:none; }
+    }
+    .endmark .foot{ margin-top:clamp(50px,8vh,90px); padding-top:24px; border-top:1px solid rgba(255,255,255,.14);
+      display:flex; justify-content:center; text-align:center; flex-wrap:wrap; gap:14px; color:#f4f1ec; font-size:13px; }
+    .endmark .foot nav{ display:flex; gap:22px; flex-wrap:wrap; }
+
+    /* aparición + parallax */
+    .reveal{ opacity:0; transform:translateY(38px);
+      transition:opacity .7s cubic-bezier(0.44,0,0.37,1), transform .7s cubic-bezier(0.44,0,0.37,1); }
+    .reveal.in{ opacity:1; transform:none; }
+    .reveal.in[data-d="1"]{ transition-delay:.08s; }
+    .reveal.in[data-d="2"]{ transition-delay:.16s; }
+    .reveal.in[data-d="3"]{ transition-delay:.24s; }
+    .reveal.in[data-d="4"]{ transition-delay:.32s; }
+    .reveal.in[data-d="5"]{ transition-delay:.40s; }
+
+    /* ---- Animación de entrada al cargar la página ---- */
+    @keyframes introUp{ from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:none; } }
+    @keyframes introFade{ from{ opacity:0; } to{ opacity:1; } }
+    @keyframes introDown{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+    @keyframes introBanner{ from{ opacity:0; transform:scale(1.05); } to{ opacity:1; transform:scale(1); } }
+    header{ animation:introDown .7s cubic-bezier(0.22,0.7,0.2,1) both; }
+    .hero .banner{ animation:introBanner 1.1s cubic-bezier(0.22,0.7,0.2,1) both; }
+    .hero .kicker{ animation:introUp .8s cubic-bezier(0.22,0.7,0.2,1) .4s both; }
+    .hero h1{ animation:introUp .9s cubic-bezier(0.22,0.7,0.2,1) .55s both; }
+    .hero .scroll{ animation:introFade 1s ease .95s both; }
+
+    @media (prefers-reduced-motion:reduce){
+      .reveal{ opacity:1; transform:none; transition:none; }
+      [data-parallax] img,[data-parallax] video{ transform:none !important; }
+      .hero .scroll .dot{ animation:none; } html{ scroll-behavior:auto; }
+      header, .hero .banner, .hero .kicker, .hero h1, .hero .scroll{ animation:none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- LOGO LANAI (imagotipo reutilizable) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="lanai-imagotipo" viewBox="0 0 887.34 204.22">
+        <rect x="652.72" y="166.2" width="105.34" height="23.24"/>
+        <rect x="763.1" y="55.82" width="105.34" height="23.24"/>
+        <path d="M653.65,106.61c0-28.94,23.54-52.48,52.48-52.48s52.48,23.54,52.48,52.48-23.54,52.48-52.48,52.48-52.48-23.54-52.48-52.48Z"/>
+        <path d="M815.19,85.67c-28.82.42-51.7,24.49-51.7,53.31v40.27c0,6.42,5.2,11.62,11.62,11.62h81.73c6.42,0,11.62-5.2,11.62-11.62v-41.1c0-29.2-23.97-52.91-53.26-52.48ZM784.41,180.06c-6.4,0-11.59-5.19-11.59-11.59s5.19-11.59,11.59-11.59,11.59,5.19,11.59,11.59-5.19,11.59-11.59,11.59Z"/>
+        <path d="M171.41,64.72c-10.8-7.27-23.79-11.53-37.76-11.53-37.36,0-67.76,30.4-67.76,67.76s30.4,67.76,67.76,67.76c13.97,0,26.96-4.25,37.76-11.53v11.83h30V53.01h-30v11.71ZM133.65,158.72c-20.82,0-37.76-16.94-37.76-37.76s16.94-37.76,37.76-37.76,37.76,16.94,37.76,37.76-16.94,37.76-37.76,37.76Z"/>
+        <path d="M472.08,64.72c-10.8-7.27-23.79-11.53-37.76-11.53-37.36,0-67.76,30.4-67.76,67.76s30.4,67.76,67.76,67.76c13.97,0,26.96-4.25,37.76-11.53v11.83h30V53.01h-30v11.71ZM434.32,158.72c-20.82,0-37.76-16.94-37.76-37.76s16.94-37.76,37.76-37.76,37.76,16.94,37.76,37.76-16.94,37.76-37.76,37.76Z"/>
+        <rect x="516.69" y="53.01" width="30" height="136.01"/>
+        <rect x="18.89" y="13.36" width="30" height="175.66"/>
+        <path d="M284.15,53.19c-37.36,0-67.76,30.4-67.76,67.76v68.07h30v-68.07c0-20.82,16.94-37.76,37.76-37.76s37.76,16.94,37.76,37.76v68.07h30v-68.07c0-37.36-30.4-67.76-67.76-67.76Z"/>
+        <circle cx="531.67" cy="28.64" r="14.96"/>
+      </symbol>
+      <symbol id="lanai-isotipo-vert" viewBox="0 0 210.85 204.22">
+        <rect x="17.81" y="168.37" width="85.48" height="18.85"/>
+        <rect x="107.38" y="78.8" width="85.48" height="18.85"/>
+        <path d="M18.57,120.02c0-23.48,19.1-42.59,42.59-42.59s42.59,19.1,42.59,42.59-19.1,42.59-42.59,42.59-42.59-19.1-42.59-42.59Z"/>
+        <path d="M149.65,103.02c-23.38.34-41.95,19.87-41.95,43.26v32.68c0,5.21,4.22,9.43,9.43,9.43h66.32c5.21,0,9.43-4.22,9.43-9.43v-33.35c0-23.69-19.45-42.93-43.22-42.58ZM124.67,179.61c-5.19,0-9.4-4.21-9.4-9.4s4.21-9.4,9.4-9.4,9.4,4.21,9.4,9.4-4.21,9.4-9.4,9.4Z"/>
+        <path d="M68.45,25.81c-3.57-2.41-7.88-3.82-12.5-3.82-12.37,0-22.43,10.06-22.43,22.43s10.06,22.43,22.43,22.43c4.62,0,8.93-1.41,12.5-3.82v3.92h9.93V21.93h-9.93v3.88ZM55.95,56.93c-6.89,0-12.5-5.61-12.5-12.5s5.61-12.5,12.5-12.5,12.5,5.61,12.5,12.5-5.61,12.5-12.5,12.5Z"/>
+        <path d="M167.98,25.81c-3.57-2.41-7.88-3.82-12.5-3.82-12.37,0-22.43,10.06-22.43,22.43s10.06,22.43,22.43,22.43c4.62,0,8.93-1.41,12.5-3.82v3.92h9.93V21.93h-9.93v3.88ZM155.48,56.93c-6.89,0-12.5-5.61-12.5-12.5s5.61-12.5,12.5-12.5,12.5,5.61,12.5,12.5-5.61,12.5-12.5,12.5Z"/>
+        <rect x="182.75" y="21.93" width="9.93" height="45.02"/>
+        <rect x="17.96" y="8.81" width="9.93" height="58.15"/>
+        <path d="M105.77,22c-12.37,0-22.43,10.06-22.43,22.43v22.53h9.93v-22.53c0-6.89,5.61-12.5,12.5-12.5s12.5,5.61,12.5,12.5v22.53h9.93v-22.53c0-12.37-10.06-22.43-22.43-22.43Z"/>
+        <circle cx="187.71" cy="13.87" r="4.95"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <a class="logo" href="#top" aria-label="LANAI"><svg class="logo-mark" viewBox="0 0 887.34 204.22" role="img" aria-label="LANAI"><use href="#lanai-imagotipo"/></svg></a>
+    <a class="cta-bar" href="#chapters">Submit deck <span class="plus">+</span></a>
+    <div class="spacer"></div>
+    <nav id="topnav">
+      <a href="#about"><span class="lbl">About us</span></a>
+      <a href="#cases"><span class="lbl">Portfolio</span></a>
+      <a href="#chapters"><span class="lbl">Our thesis</span></a>
+      <a href="#cases"><span class="lbl">Team</span></a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO (banner degradado + animación arriba, titular debajo) ===== -->
+  <section class="hero">
+    <div class="banner">
+      <video class="logo-anim" autoplay muted loop playsinline aria-label="Animación del logotipo LANAI">
+        <source src="img/logo-anim.webm" type="video/webm" />
+      </video>
+    </div>
+    <div class="lower">
+      <p class="kicker">Welcome to Lanai</p>
+      <h1>The entrepreneurs' community VC<br>to back Spain's most ambitious founders</h1>
+    </div>
+    <div class="scroll mono">
+      <span>By lorem ipsum in partnership<br>with dolor sit amet</span>
+      <span>Scroll to read</span>
+      <span class="dot">↓</span>
+    </div>
+  </section>
+
+  <!-- ===== CINTA DE LOGOS (portfolio, en movimiento) ===== -->
+  <section class="logos-marquee" aria-label="Portfolio">
+    <div class="track">
+      <!-- mitad A (3 copias) -->
+      <img src="img/logos.png" alt="Flanks, Embat, cobee, Bcas, arengu" />
+      <img src="img/logos.png" alt="" aria-hidden="true" />
+      <img src="img/logos.png" alt="" aria-hidden="true" />
+      <!-- mitad B (3 copias idénticas, para un bucle sin cortes) -->
+      <img src="img/logos.png" alt="" aria-hidden="true" />
+      <img src="img/logos.png" alt="" aria-hidden="true" />
+      <img src="img/logos.png" alt="" aria-hidden="true" />
+    </div>
+  </section>
+
+  <!-- ===== INFLECTION (foto + 2 tarjetas) ===== -->
+  <section class="inflection" id="about">
+    <div class="about-head"><div class="wrap"><h2>About us</h2></div></div>
+    <div class="sticky">
+      <div class="photo"><img src="img/magnific_ONQes6uynm.png" alt="Equipo de Lanai"></div>
+      <div class="stats">
+        <div class="col4">
+          <div class="mini mini--1">
+            <div class="num"><span class="plus">+</span><span class="count" data-to="50">0</span></div>
+            <p>Companies invested.</p>
+          </div>
+          <div class="mini mini--2">
+            <div class="num"><span class="plus">+</span><span class="count" data-to="70">0</span></div>
+            <p>Founders as investors.</p>
+          </div>
+          <div class="mini mini--3">
+            <div class="num"><span class="plus">+</span><span class="count" data-to="12">0</span></div>
+            <p>Years working together.</p>
+          </div>
+          <div class="mini mini--4">
+            <div class="num"><span class="plus">+</span><span class="count" data-to="10">0</span></div>
+            <p>Years experience in early stage VC.</p>
+          </div>
+        </div>
+        <div class="col2">
+          <div class="stat stat--orange">
+            <p class="stat-lead">We're not just investors, we are hands-on entrepreneurs partners.</p>
+            <p class="stat-sub">We use our knowledge and network to advise and support our partners.</p>
+          </div>
+          <div class="stat stat--neutral">
+            <p class="stat-lead">We don't invest in projects, we invest in founders.</p>
+            <p class="stat-sub">We invest in winning teams and support them in achieving their goals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about">
+    <div class="wrap grid">
+      <p class="lede reveal">Lanai was launched in 2017 and we already have a portfolio of more than 50 companies.</p>
+      <div class="cols reveal">
+        <p>We have over 15 years of entrepreneurial experience having founded 6 companies (Viko, Groupalia, Gymforless, Housell, Zazume, Yaba) that generate annual revenues of +€100m and employ +500 people.</p>
+        <p>We have invested in over 50 companies that generate more than €1 billion in revenue, have raised more than €2 billion capital, and employ over 15.000 employees.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTE (carrusel: imagen + cita cambian juntas) ===== -->
+  <div class="portfolio">
+  <div class="portfolio-head"><div class="wrap"><h2>Portfolio</h2></div></div>
+  <section class="quote" id="quote">
+    <div class="left reveal">
+      <div class="qslide active">
+        <img class="qphoto" src="img/hubuc-2021.jpg" alt="Fundadores de HUBUC">
+        <img class="qlogo" src="img/hubuc-1.jpg" alt="HUBUC">
+      </div>
+      <div class="qslide">
+        <img class="qphoto" src="img/Founders_Flanks.webp" alt="Fundadores de Flanks">
+        <img class="qlogo" src="img/flanks-exit-parcial2.webp" alt="Flanks">
+      </div>
+      <div class="qslide">
+        <img class="qphoto" src="img/melbot-David-Montero.jpg" alt="David Montero — Melbot">
+        <img class="qlogo" src="img/Melbot.jpg" alt="Melbot">
+      </div>
+      <div class="qslide">
+        <img class="qphoto" src="img/tropicfeel-2021.jpg" alt="Alberto Espinós — Tropicfeel">
+        <img class="qlogo" src="img/tropicfeel.jpg" alt="Tropicfeel">
+      </div>
+      <div class="qslide">
+        <img class="qphoto" src="img/atani.jpg" alt="Haydee Barroso y Paul Barroso — Atani">
+        <img class="qlogo" src="img/atani-new.jpg" alt="Atani">
+      </div>
+    </div>
+    <div class="right reveal">
+      <div class="qtext active company qcard">
+        <h3 class="qc-title">Hubuc</h3>
+        <p class="qc-desc">API financial services aggregator and facilitator for companies adding financial capabilities to their business.</p>
+        <div class="qc-label">Company</div>
+        <div class="qc-list">
+          <div class="row"><span class="k">Founder</span><span class="v">Ignacio Javierre</span></div>
+          <div class="row"><span class="k">Founder</span><span class="v">Hasan Nawaz</span></div>
+          <div class="row"><span class="k">Founded</span><span class="v">04/12/2019</span></div>
+          <div class="row"><span class="k">Invested</span><span class="v">01/20</span></div>
+          <div class="row"><span class="k">Sector</span><span class="v">Fintech</span></div>
+          <div class="row"><span class="k">Model</span><span class="v">Subscription</span></div>
+        </div>
+        <blockquote class="qc-quote">&ldquo;We have discovered how Lanai is much more than a VC. They have become business partners and trustable advisors in our journey. We can leverage their mentorship and network, and found out how important it is that your investor is also a highly experienced entrepreneur&rdquo;.</blockquote>
+      </div>
+      <div class="qtext company qcard">
+        <h3 class="qc-title">Flanks</h3>
+        <p class="qc-desc">Flanks develops the most powerful end-to-end OpenBanking solutions.</p>
+        <div class="qc-label">Company</div>
+        <div class="qc-list">
+          <div class="row"><span class="k">Founder</span><span class="v">Joaquim De La Cruz</span></div>
+          <div class="row"><span class="k">Founder</span><span class="v">Sergi Lao</span></div>
+          <div class="row"><span class="k">Founder</span><span class="v">Álvaro Morales</span></div>
+          <div class="row"><span class="k">Founded</span><span class="v">09/05/2019</span></div>
+          <div class="row"><span class="k">Invested</span><span class="v">05/19</span></div>
+          <div class="row"><span class="k">Sector</span><span class="v">Fintech</span></div>
+          <div class="row"><span class="k">Model</span><span class="v">Subscription</span></div>
+        </div>
+        <blockquote class="qc-quote">&ldquo;Lanai is much more than a VC. Lanai is an ecosystem designed to give you the tools you need as a founder and access unique opportunities for your project&rdquo;.</blockquote>
+      </div>
+      <div class="qtext company qcard">
+        <h3 class="qc-title">Melbot</h3>
+        <p class="qc-desc">Blending digital and physical worlds to create transmedia products and franchises that use technology in a magic way.</p>
+        <div class="qc-label">Company</div>
+        <div class="qc-list">
+          <div class="row"><span class="k">Founder</span><span class="v">David Montero</span></div>
+          <div class="row"><span class="k">Founded</span><span class="v">10/08/2017</span></div>
+          <div class="row"><span class="k">Invested</span><span class="v">02/20</span></div>
+          <div class="row"><span class="k">Sector</span><span class="v">Gaming</span></div>
+          <div class="row"><span class="k">Model</span><span class="v">Direct2Consumer</span></div>
+        </div>
+        <blockquote class="qc-quote">&ldquo;Having Lanai Partners in our captable is a seal of quality for us. They listen, help and above all understand you on the long road of entrepreneurship&rdquo;.</blockquote>
+      </div>
+      <div class="qtext company qcard">
+        <h3 class="qc-title">Tropicfeel</h3>
+        <p class="qc-desc">Emerging travel gear company to make responsible travel the common way.</p>
+        <div class="qc-label">Company</div>
+        <div class="qc-list">
+          <div class="row"><span class="k">Founder</span><span class="v">Alberto Espinós</span></div>
+          <div class="row"><span class="k">Founded</span><span class="v">21/02/2017</span></div>
+          <div class="row"><span class="k">Invested</span><span class="v">01/20</span></div>
+          <div class="row"><span class="k">Sector</span><span class="v">DNVB</span></div>
+          <div class="row"><span class="k">Model</span><span class="v">Direct2Consumer</span></div>
+        </div>
+        <blockquote class="qc-quote">&ldquo;It&rsquo;s a pleasure to have on our network and cap table the Lanai Partners team. Their proactivity, willingness to help and contacts network has made them become my first call, either for help or happiness&rdquo;.</blockquote>
+      </div>
+      <div class="qtext company qcard">
+        <h3 class="qc-title">Atani</h3>
+        <p class="qc-desc">The all-in-one crypto platform: trading, wallets and taxes under one roof.</p>
+        <div class="qc-label">Company</div>
+        <div class="qc-list">
+          <div class="row"><span class="k">Founder</span><span class="v">Haydee Barroso</span></div>
+          <div class="row"><span class="k">Founder</span><span class="v">Paul Barroso</span></div>
+          <div class="row"><span class="k">Founded</span><span class="v">09/05/19</span></div>
+          <div class="row"><span class="k">Invested</span><span class="v">05/19</span></div>
+          <div class="row"><span class="k">Sector</span><span class="v">Fintech</span></div>
+          <div class="row"><span class="k">Model</span><span class="v">Comission / RevenueShare</span></div>
+        </div>
+        <blockquote class="qc-quote">&ldquo;It&rsquo;s a pleasure to work with Lanai. Easy-access, helpful and fast-decision makers. Their entrepreneur background ensures they understand what a startup needs. Plus&hellip; they are so much fun!&rdquo; 😊</blockquote>
+      </div>
+      <div class="qnav">
+        <button id="qprev" aria-label="Anterior">←</button>
+        <button id="qnext" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== CHAPTERS (apilado) ===== -->
+  <div id="chapters"></div>
+  <div class="stack">
+
+    <div class="thesis-head"><div class="wrap"><h2>Our thesis</h2></div></div>
+
+    <section class="chapter tools">
+      <div class="wrap">
+        <div class="grid">
+          <div class="col">
+            <div class="num reveal">01</div>
+            <div class="cname reveal">Stage</div>
+            <div class="cimg reveal" data-parallax="0.12"><img src="img/ch1.png" alt="Imagen de referencia"></div>
+          </div>
+          <div class="col">
+            <div class="num spacer" aria-hidden="true">01</div>
+            <div class="cname spacer" aria-hidden="true">Stage</div>
+            <p class="desc reveal">We invest in pre-seed, partnering with founders at the very first stages of their entrepreneurial journey. We like to come in early — often before there is a finished product or a clear market — when conviction in the team matters more than traction. Being there from day one lets us build a real relationship, understand the business in depth and add the most value when it counts the most.</p>
+          </div>
+        </div>
+        <a class="read reveal" href="#"><span>Submit your deck</span><span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="chapter craft">
+      <div class="wrap">
+        <div class="grid">
+          <div class="col">
+            <div class="num reveal">02</div>
+            <div class="cname reveal">Ticket size</div>
+            <div class="cimg reveal" data-parallax="0.12"><img src="img/ch2.png" alt="Imagen de referencia"></div>
+          </div>
+          <div class="col">
+            <div class="num spacer" aria-hidden="true">02</div>
+            <div class="cname spacer" aria-hidden="true">Ticket size</div>
+            <p class="desc reveal">Our initial tickets range from €150k to €500k, with the ability to follow on with up to €1.5M across several rounds. We size each investment to give founders enough runway to reach their next milestone, and we reserve capital to keep backing the companies that perform. This flexibility means we can lead or co-invest, adapting to each round so our founders always have a committed partner by their side as they scale.</p>
+          </div>
+        </div>
+        <a class="read reveal" href="#"><span>Submit your deck</span><span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="chapter teams">
+      <div class="wrap">
+        <div class="grid">
+          <div class="col">
+            <div class="num reveal">03</div>
+            <div class="cname reveal">Industry</div>
+            <div class="cimg reveal" data-parallax="0.12"><img src="img/ch3.png" alt="Imagen de referencia"></div>
+          </div>
+          <div class="col">
+            <div class="num spacer" aria-hidden="true">03</div>
+            <div class="cname spacer" aria-hidden="true">Industry</div>
+            <p class="desc reveal">We are proud industry agnostics and we invest across all kinds of verticals. As founders and operators ourselves, we have built and backed companies in marketplaces, SaaS, fintech, consumer and more, so we are comfortable wherever a great team and a big opportunity meet. Rather than chasing a single thesis, we follow exceptional people solving real problems — and we bring our cross-sector network to help them grow, no matter the space they play in.</p>
+          </div>
+        </div>
+        <a class="read reveal" href="#"><span>Submit your deck</span><span class="arrow">→</span></a>
+      </div>
+    </section>
+
+  </div><!-- /.stack -->
+
+  <!-- ===== CASE STUDIES (slider) ===== -->
+  <div class="team">
+  <div class="team-head"><div class="wrap"><h2>Team</h2></div></div>
+  <section class="cases" id="cases">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="reveal">The team at Lanai has been working together as founders and operators for 12 years.</h2>
+      </div>
+      <div class="case-track" id="caseTrack">
+        <article class="case"><div class="ph"><img src="img/case1.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Lorem</div><p class="q">Lorem ipsum dolor sit amet consectetur adipiscing elit sed?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+        <article class="case"><div class="ph"><img src="img/case2.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Ipsum</div><p class="q">Sed do eiusmod tempor incididunt ut labore et dolore magna?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+        <article class="case"><div class="ph"><img src="img/case3.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Dolor</div><p class="q">Ut enim ad minim veniam quis nostrud exercitation ullamco?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+        <article class="case"><div class="ph"><img src="img/case4.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Amet</div><p class="q">Duis aute irure dolor in reprehenderit in voluptate velit?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+        <article class="case"><div class="ph"><img src="img/case5.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Sit</div><p class="q">Excepteur sint occaecat cupidatat non proident sunt in culpa?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+        <article class="case"><div class="ph"><img src="img/case6.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Elit</div><p class="q">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+        <article class="case"><div class="ph"><img src="img/case7.png" alt=""><span class="soon">Coming soon</span></div><div class="bar"></div><div class="co">Magna</div><p class="q">Neque porro quisquam est qui dolorem ipsum quia dolor sit?</p><div class="get"><span>Get notified</span><span>→</span></div></article>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== MURO DE LOGOS DE MARCA (carrusel sin huecos) ===== -->
+  <section class="logo-wall" aria-label="Portfolio brands">
+    <div class="lw-track">
+      <!-- copia A (orden alterno para que no queden colores parecidos juntos) -->
+      <img src="img/logos_marcas/trioteca.jpg" alt="Trioteca">
+      <img src="img/logos_marcas/Kloutit.webp" alt="Kloutit">
+      <img src="img/logos_marcas/livo.webp" alt="Livo">
+      <img src="img/logos_marcas/weecover.jpg" alt="Weecover">
+      <img src="img/logos_marcas/kalipso-logo.png" alt="Kalipso">
+      <img src="img/logos_marcas/Tacter-2021.jpg" alt="Tacter">
+      <img src="img/logos_marcas/Consentio-2021.jpg" alt="Consentio">
+      <img src="img/logos_marcas/nurture.webp" alt="Nurture">
+      <img src="img/logos_marcas/reby.jpg" alt="Reby">
+      <img src="img/logos_marcas/Melbot.jpg" alt="Melbot">
+      <img src="img/logos_marcas/bcas-logo-copia.webp" alt="Bcas">
+      <img src="img/logos_marcas/Meloww.webp" alt="Meloww">
+      <img src="img/logos_marcas/acqustic-2021.jpg" alt="Acqustic">
+      <img src="img/logos_marcas/Anything.webp" alt="Anything">
+      <img src="img/logos_marcas/Unifit.jpg" alt="Unifit">
+      <img src="img/logos_marcas/Gretel.jpg" alt="Gretel">
+      <img src="img/logos_marcas/pleiful-logo-nuevo.webp" alt="Pleiful">
+      <img src="img/logos_marcas/hoop.webp" alt="Hoop">
+      <img src="img/logos_marcas/GLP_ICONO.webp" alt="Great Little People">
+      <!-- copia B (idéntica, para el bucle sin cortes) -->
+      <img src="img/logos_marcas/trioteca.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Kloutit.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/livo.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/weecover.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/kalipso-logo.png" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Tacter-2021.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Consentio-2021.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/nurture.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/reby.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Melbot.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/bcas-logo-copia.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Meloww.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/acqustic-2021.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Anything.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Unifit.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/Gretel.jpg" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/pleiful-logo-nuevo.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/hoop.webp" alt="" aria-hidden="true">
+      <img src="img/logos_marcas/GLP_ICONO.webp" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- ===== END + FOOTER ===== -->
+  <footer class="endmark">
+    <video class="bg-video" autoplay muted loop playsinline preload="auto">
+      <source src="img/background-02.mp4" type="video/mp4">
+    </video>
+    <div class="glass" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="fgrid reveal">
+        <div class="fcol">
+          <svg class="fisotipo" viewBox="0 0 210.85 204.22" role="img" aria-label="LANAI"><use href="#lanai-isotipo-vert"/></svg>
+        </div>
+        <div class="fcol">
+          <h4>Contact us</h4>
+          <div class="socials">
+            <a href="https://x.com/lanai" target="_blank" rel="noopener" aria-label="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/lanai" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+          <div class="or">or</div>
+          <a class="email" href="mailto:info@lanai.vc">info@lanai.vc</a>
+          <div><a class="submit-deck" href="#chapters">Submit deck <span class="plus">+</span></a></div>
+        </div>
+        <div class="fcol">
+          <nav class="nav-list">
+            <a href="#">Cookies Policy</a>
+            <a href="#">Privacy policy</a>
+            <a href="#">Legal notice</a>
+          </nav>
+        </div>
+      </div>
+      <div class="foot">
+        <span>© 2026 LANAI. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* aparición fade + slide-up con escalonado */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const sibs=[...e.target.parentElement.children].filter(c=>c.classList.contains('reveal'));
+        const idx=Math.min(sibs.indexOf(e.target),5);
+        if(idx>0) e.target.setAttribute('data-d', idx);
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold:.12, rootMargin:'0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    /* extender el "movimiento al hacer scroll" a los textos en general,
+       evitando zonas con animación propia para no romper nada */
+    if(!reduce){
+      const EXCL = '.hero, .quote, .thesis-head, .portfolio-head, .team-head, .about-head, .inflection, .marquee, header, .case-track, .endmark';
+      document.querySelectorAll('section h2, section h3, section h4, section p, .qc-title, .qc-desc')
+        .forEach(el=>{
+          if(el.classList.contains('reveal')) return;   // ya tiene
+          if(el.closest('.reveal')) return;             // dentro de un bloque que ya aparece
+          if(el.closest(EXCL)) return;                  // zona excluida
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+    }
+
+    /* contadores 0 -> numero */
+    const counted=new WeakSet();
+    const cio=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting||counted.has(e.target)) return;
+        counted.add(e.target);
+        const el=e.target, to=parseInt(el.dataset.to,10), dur=1400, start=performance.now();
+        (function tick(now){
+          const p=Math.min((now-start)/dur,1), eased=1-Math.pow(1-p,3);
+          el.textContent=Math.round(to*eased).toLocaleString('en-US');
+          if(p<1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold:.6 });
+    document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+    /* parallax en imagenes marcadas con [data-parallax] */
+    const pxEls=[...document.querySelectorAll('[data-parallax]')];
+    /* slide-in de las tarjetas de cifras (entran desde la derecha con el scroll) */
+    const infl=document.querySelector('.inflection');
+    const stats=infl? infl.querySelector('.stats') : null;
+    const inflImg=infl? infl.querySelector('.photo img') : null;
+
+    let ticking=false;
+    function onFrame(){
+      const vh=window.innerHeight;
+      /* parallax */
+      pxEls.forEach(wrap=>{
+        const m=wrap.querySelector('img,video'); if(!m) return;
+        const r=wrap.getBoundingClientRect();
+        if(r.bottom<0||r.top>vh) return;
+        const speed=parseFloat(wrap.dataset.parallax)||0.12;
+        const prog=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);
+        const shift=-prog*r.height*speed;
+        m.style.transform=`translate3d(0, ${shift.toFixed(1)}px, 0)`;
+      });
+      /* tarjetas que entran desde la derecha */
+      if(infl && stats){
+        const r=infl.getBoundingClientRect();
+        const travel=infl.offsetHeight - vh;          /* recorrido de scroll dentro de la pista */
+        let p = travel>0 ? (-r.top)/travel : 0;        /* 0 al entrar, 1 al final */
+        p = Math.min(Math.max(p,0),1);
+        const eased = 1-Math.pow(1-p,2);
+        stats.style.transform = `translateX(${(100*(1-eased)).toFixed(2)}%)`;
+        /* la foto hace un paneo a la izquierda para que se vea todo el equipo
+           a medida que las tarjetas tapan la parte derecha */
+        if(inflImg && window.innerWidth>820){
+          /* sin reducir el tamaño: la imagen se desplaza una cuarta parte (25%) a la izquierda,
+             con 10px de corrección hacia la derecha para no pasarnos de largo */
+          inflImg.style.transform = `translateX(calc(${(-eased*25).toFixed(2)}% + ${(eased*45).toFixed(1)}px))`;
+        }
+      }
+      ticking=false;
+    }
+    function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(onFrame); } }
+    if(!reduce){
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', onScroll, { passive:true });
+      onFrame();
+    }
+
+    /* slider de case studies */
+    const track=document.getElementById('caseTrack');
+    const prev=document.getElementById('prevCase');
+    const next=document.getElementById('nextCase');
+    if(track && prev && next){
+      const step=()=>{ const c=track.querySelector('.case'); return c? c.offsetWidth+18 : 360; };
+      function updateArrows(){
+        prev.disabled=track.scrollLeft<=2;
+        next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+      }
+      prev.addEventListener('click', ()=> track.scrollBy({left:-step(), behavior:'smooth'}));
+      next.addEventListener('click', ()=> track.scrollBy({left: step(), behavior:'smooth'}));
+      track.addEventListener('scroll', updateArrows, {passive:true});
+      updateArrows();
+    }
+
+    /* carrusel de la cita: imagen + texto cambian juntos */
+    (function(){
+      const slides=[...document.querySelectorAll('.quote .qslide')];
+      const texts=[...document.querySelectorAll('.quote .qtext')];
+      const qp=document.getElementById('qprev'), qn=document.getElementById('qnext');
+      if(!slides.length || !qp || !qn) return;
+      let i=0;
+      function show(n){
+        i=(n+slides.length)%slides.length;
+        slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+        texts.forEach((t,k)=>t.classList.toggle('active',k===i));
+      }
+      qp.addEventListener('click', ()=>show(i-1));
+      qn.addEventListener('click', ()=>show(i+1));
+    })();
+
+    /* menú superior: desaparece al hacer scroll hacia abajo, reaparece al subir */
+    (function(){
+      const nav=document.getElementById('topnav');
+      if(!nav) return;
+      let lastY=window.scrollY;
+      window.addEventListener('scroll', ()=>{
+        const y=window.scrollY;
+        if(y>lastY && y>80) nav.classList.add('hidden');   /* bajando */
+        else nav.classList.remove('hidden');                /* subiendo o arriba */
+        lastY=y;
+      }, { passive:true });
+    })();
+  </script>
+</body>
+</html>

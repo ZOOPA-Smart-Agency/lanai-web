@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LANAI · Sistema de diseño</title>
+  <meta name="description" content="Libro de estilo de la marca LANAI: colores, tipografía y componentes extraídos de la landing." />
+
+  <!-- Tipografías de marca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Sistema de diseño LANAI -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* Estilos propios de ESTA página de documentación (no son de la marca) */
+    .sg-top{ background:var(--ink); color:var(--white); padding:clamp(40px,8vh,90px) 0 clamp(30px,5vh,50px); }
+    .sg-top .kicker{ color:var(--orange); }
+    .sg-top h1{ font-family:var(--mono); letter-spacing:-.02em; font-weight:500;
+      font-size:clamp(40px,7vw,92px); line-height:.98; margin:14px 0 18px; }
+    .sg-top p{ max-width:60ch; color:var(--gray-light); font-size:var(--fs-body); line-height:1.6; }
+
+    section.sg{ padding:clamp(48px,8vh,96px) 0; border-top:1px solid var(--line); }
+    .sg-label{ display:flex; align-items:baseline; gap:14px; margin-bottom:clamp(28px,4vh,44px); }
+    .sg-label .n{ font-family:var(--mono); font-size:var(--fs-meta); color:var(--orange); }
+    .sg-label h2{ font-family:var(--mono); letter-spacing:-.02em; font-weight:500; font-size:var(--fs-h2); }
+    .sg-note{ color:var(--muted); font-size:var(--fs-small); max-width:64ch; margin:-18px 0 30px; line-height:1.6; }
+
+    /* rótulo con el nombre del token/código bajo cada pieza */
+    .sg-code{ font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:8px; word-break:break-word; }
+
+    /* rejilla de muestras de color */
+    .swatches{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+    .swatch .chip{ height:96px; border:1px solid var(--line); }
+    .swatch .name{ font-weight:600; font-size:14px; margin-top:10px; }
+    .swatch .hex{ font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .grad-chip{ height:140px; border:1px solid var(--line); background:var(--grad); }
+
+    /* fila de demostración con fondo a cuadros para piezas sueltas */
+    .demo{ padding:28px; background:var(--neutral); }
+    .demo--dark{ background:var(--ink); }
+    .stack-v{ display:flex; flex-direction:column; gap:18px; }
+    .row{ display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+    .cols-2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .cols-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    @media (max-width:820px){ .cols-2,.cols-3{ grid-template-columns:1fr; } }
+
+    .type-row{ border-top:1px solid var(--line); padding:22px 0; }
+    .type-row:first-child{ border-top:none; }
+    .type-row .meta{ font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:10px; text-transform:uppercase; }
+
+    .toc{ display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:30px; }
+    .toc a{ font-family:var(--mono); font-size:12px; text-transform:uppercase; color:var(--gray-light);
+      border-bottom:1px solid transparent; }
+    .toc a:hover{ color:var(--orange); border-color:var(--orange); }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Logo LANAI reutilizable (definición SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="lanai-imagotipo" viewBox="0 0 887.34 204.22">
+        <rect x="652.72" y="166.2" width="105.34" height="23.24"/>
+        <rect x="763.1" y="55.82" width="105.34" height="23.24"/>
+        <path d="M653.65,106.61c0-28.94,23.54-52.48,52.48-52.48s52.48,23.54,52.48,52.48-23.54,52.48-52.48,52.48-52.48-23.54-52.48-52.48Z"/>
+        <path d="M815.19,85.67c-28.82.42-51.7,24.49-51.7,53.31v40.27c0,6.42,5.2,11.62,11.62,11.62h81.73c6.42,0,11.62-5.2,11.62-11.62v-41.1c0-29.2-23.97-52.91-53.26-52.48ZM784.41,180.06c-6.4,0-11.59-5.19-11.59-11.59s5.19-11.59,11.59-11.59,11.59,5.19,11.59,11.59-5.19,11.59-11.59,11.59Z"/>
+        <path d="M171.41,64.72c-10.8-7.27-23.79-11.53-37.76-11.53-37.36,0-67.76,30.4-67.76,67.76s30.4,67.76,67.76,67.76c13.97,0,26.96-4.25,37.76-11.53v11.83h30V53.01h-30v11.71ZM133.65,158.72c-20.82,0-37.76-16.94-37.76-37.76s16.94-37.76,37.76-37.76,37.76,16.94,37.76,37.76-16.94,37.76-37.76,37.76Z"/>
+        <path d="M472.08,64.72c-10.8-7.27-23.79-11.53-37.76-11.53-37.36,0-67.76,30.4-67.76,67.76s30.4,67.76,67.76,67.76c13.97,0,26.96-4.25,37.76-11.53v11.83h30V53.01h-30v11.71ZM434.32,158.72c-20.82,0-37.76-16.94-37.76-37.76s16.94-37.76,37.76-37.76,37.76,16.94,37.76,37.76-16.94,37.76-37.76,37.76Z"/>
+        <rect x="516.69" y="53.01" width="30" height="136.01"/>
+        <rect x="18.89" y="13.36" width="30" height="175.66"/>
+        <path d="M284.15,53.19c-37.36,0-67.76,30.4-67.76,67.76v68.07h30v-68.07c0-20.82,16.94-37.76,37.76-37.76s37.76,16.94,37.76,37.76v68.07h30v-68.07c0-37.36-30.4-67.76-67.76-67.76Z"/>
+        <circle cx="531.67" cy="28.64" r="14.96"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== PORTADA ===== -->
+  <header class="sg-top">
+    <div class="wrap">
+      <svg viewBox="0 0 887.34 204.22" style="height:34px;width:auto;fill:var(--orange)" role="img" aria-label="LANAI"><use href="#lanai-imagotipo"/></svg>
+      <p class="kicker mono" style="margin-top:26px">Sistema de diseño · v1</p>
+      <h1>Libro de estilo<br>LANAI</h1>
+      <p>Todos los colores, tipografías y componentes de la marca, extraídos de la landing.
+         Esta página es la referencia visual; el código vive en <span class="mono" style="color:var(--white)">css/tokens.css</span>
+         y <span class="mono" style="color:var(--white)">css/components.css</span>.</p>
+      <nav class="toc">
+        <a href="#color">Color</a>
+        <a href="#tipografia">Tipografía</a>
+        <a href="#botones">Botones</a>
+        <a href="#etiquetas">Etiquetas</a>
+        <a href="#logo">Logo</a>
+        <a href="#tarjetas">Tarjetas</a>
+        <a href="#cita">Cita</a>
+        <a href="#cinta">Cinta de logos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== COLOR ===== -->
+  <section class="sg" id="color">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">01</span><h2>Color</h2></div>
+      <p class="sg-note">Neutros para fondos y texto; naranjas como acento de marca. Cada muestra indica su variable CSS y su código hex.</p>
+
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--white)"></div><div class="name">White / BG</div><div class="hex">--white · #F9F9F9</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="name">Ink (texto)</div><div class="hex">--ink · #202020</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="name">Muted</div><div class="hex">--muted · #646464</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--gray-light)"></div><div class="name">Gray light</div><div class="hex">--gray-light · #A7A7A7</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--gray-dark)"></div><div class="name">Gray dark</div><div class="hex">--gray-dark · #333333</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--neutral)"></div><div class="name">Neutral</div><div class="hex">--neutral · #ECECEC</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--orange)"></div><div class="name">Orange</div><div class="hex">--orange · #EA4A26</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--orange-light)"></div><div class="name">Orange light</div><div class="hex">--orange-light · #F16001</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--orange-deep)"></div><div class="name">Orange deep</div><div class="hex">--orange-deep · #C10801</div></div>
+      </div>
+
+      <div style="margin-top:34px">
+        <div class="grad-chip"></div>
+        <div class="sg-code">--grad · linear-gradient(135deg, #000 0%, #C10801 42%, #F16001 75%, #D9C3AB 100%)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIPOGRAFÍA ===== -->
+  <section class="sg" id="tipografia">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">02</span><h2>Tipografía</h2></div>
+      <p class="sg-note"><b>Space Mono</b> para titulares y etiquetas (mayúsculas, tracking ligeramente negativo). <b>Aktiv Grotesk</b> para el texto corrido.</p>
+
+      <div class="type-row">
+        <div class="meta">.t-hero · Space Mono · clamp(40–108px)</div>
+        <div class="t-hero">Lorem Ipsum Report</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.t-display · Space Mono · clamp(40–64px)</div>
+        <div class="t-display">01 — Lorem</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.t-h2 · Space Mono · clamp(24–42px)</div>
+        <div class="t-h2">Titular de sección</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.t-h3 · Space Mono · clamp(28–46px)</div>
+        <div class="t-h3">Subtítulo de capítulo</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.t-lede · Aktiv Grotesk 500 · clamp(20–30px)</div>
+        <div class="t-lede">Párrafo de entrada destacado, un poco más grande que el cuerpo.</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.t-body · Aktiv Grotesk · 16px</div>
+        <div class="t-body">Texto normal de cuerpo. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.t-small · Aktiv Grotesk · 15px (muted)</div>
+        <div class="t-small">Texto pequeño de apoyo y descripciones secundarias.</div>
+      </div>
+      <div class="type-row">
+        <div class="meta">.mono · Space Mono · 12px · MAYÚSCULAS</div>
+        <div class="mono">Etiqueta en mono</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOTONES ===== -->
+  <section class="sg" id="botones">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">03</span><h2>Botones y enlaces</h2></div>
+
+      <div class="stack-v">
+        <div>
+          <a class="btn-bar" href="#"><span>Leer el capítulo</span><span class="arrow">→</span></a>
+          <div class="sg-code">.btn-bar — barra a ancho completo, fondo tinta</div>
+        </div>
+
+        <div class="demo demo--dark">
+          <a class="btn-bar btn-bar--orange" href="#"><span>Leer el capítulo</span><span class="arrow">→</span></a>
+        </div>
+        <div class="sg-code" style="margin-top:-8px">.btn-bar.btn-bar--orange — variante naranja sobre fondo oscuro</div>
+
+        <div class="row">
+          <a class="btn-cta" href="#">Read the Report <span class="plus">+</span></a>
+          <span class="sg-code">.btn-cta — CTA naranja compacto</span>
+        </div>
+
+        <div class="cols-2">
+          <div>
+            <a class="link-nav" href="#">About</a> &nbsp;
+            <a class="link-nav" href="#">Case Studies <span class="plus">+</span></a>
+            <div class="sg-code">.link-nav — enlace de navegación</div>
+          </div>
+          <div>
+            <a class="link-action" href="#" style="max-width:220px"><span>Get notified</span><span>→</span></a>
+            <div class="sg-code">.link-action — enlace de acción con flecha</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ETIQUETAS ===== -->
+  <section class="sg" id="etiquetas">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">04</span><h2>Etiquetas (tag)</h2></div>
+      <div class="row">
+        <span class="tag">Video case studies</span>
+        <span class="tag">Methodology</span>
+        <span class="tag">In this chapter</span>
+      </div>
+      <div class="sg-code" style="margin-top:14px">.tag — Space Mono, gris, mayúsculas</div>
+    </div>
+  </section>
+
+  <!-- ===== LOGO ===== -->
+  <section class="sg" id="logo">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">05</span><h2>Logo / imagotipo</h2></div>
+      <p class="sg-note">El imagotipo es un SVG reutilizable (símbolo <span class="mono">#lanai-imagotipo</span>). Se adapta de color con <span class="mono">fill</span>.</p>
+      <div class="cols-3">
+        <div class="demo" style="display:flex;align-items:center;justify-content:center;min-height:140px">
+          <svg viewBox="0 0 887.34 204.22" style="height:34px;fill:var(--ink)"><use href="#lanai-imagotipo"/></svg>
+        </div>
+        <div class="demo demo--dark" style="display:flex;align-items:center;justify-content:center;min-height:140px">
+          <svg viewBox="0 0 887.34 204.22" style="height:34px;fill:#fff"><use href="#lanai-imagotipo"/></svg>
+        </div>
+        <div class="demo" style="display:flex;align-items:center;justify-content:center;min-height:140px">
+          <svg viewBox="0 0 887.34 204.22" style="height:34px;fill:var(--orange)"><use href="#lanai-imagotipo"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TARJETAS ===== -->
+  <section class="sg" id="tarjetas">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">06</span><h2>Tarjetas</h2></div>
+
+      <!-- Cifras -->
+      <p class="mono" style="color:var(--muted);margin-bottom:14px">Cifras / estadísticas — .stat</p>
+      <div class="cols-2" style="margin-bottom:40px">
+        <div class="stat stat--orange">
+          <div class="num">900<span class="plus">+</span></div>
+          <p>Lorem ipsum dolor sit amet en 60+ países.</p>
+        </div>
+        <div class="stat stat--neutral">
+          <div class="num">25<span class="plus">+</span></div>
+          <p>Consectetur adipiscing elit sed do eiusmod.</p>
+        </div>
+      </div>
+
+      <!-- Caso de estudio -->
+      <p class="mono" style="color:var(--muted);margin-bottom:14px">Caso de estudio — .card-case</p>
+      <div class="cols-3" style="margin-bottom:40px">
+        <article class="card-case">
+          <div class="ph"><img src="img/case1.png" alt=""><span class="soon">Coming soon</span></div>
+          <div class="bar"></div>
+          <div class="co">Lorem</div>
+          <p class="q">Lorem ipsum dolor sit amet consectetur adipiscing elit?</p>
+          <div class="get"><span>Get notified</span><span>→</span></div>
+        </article>
+        <article class="card-case">
+          <div class="ph"><img src="img/case2.png" alt=""><span class="soon">Coming soon</span></div>
+          <div class="bar"></div>
+          <div class="co">Ipsum</div>
+          <p class="q">Sed do eiusmod tempor incididunt ut labore?</p>
+          <div class="get"><span>Get notified</span><span>→</span></div>
+        </article>
+        <article class="card-case">
+          <div class="ph"><img src="img/case3.png" alt=""><span class="soon">Coming soon</span></div>
+          <div class="bar"></div>
+          <div class="co">Dolor</div>
+          <p class="q">Ut enim ad minim veniam quis nostrud?</p>
+          <div class="get"><span>Get notified</span><span>→</span></div>
+        </article>
+      </div>
+
+      <!-- Capítulo -->
+      <p class="mono" style="color:var(--muted);margin-bottom:14px">Capítulo — .card-chapter (3 variantes de fondo)</p>
+      <div class="cols-3">
+        <div class="card-chapter is-orange">
+          <div class="num">01</div>
+          <div class="cname">Lorem</div>
+          <h3>Dolor sit amet</h3>
+          <ul><li>Lorem ipsum</li><li>Consectetur</li><li>Sed eiusmod</li></ul>
+        </div>
+        <div class="card-chapter is-dark">
+          <div class="num">02</div>
+          <div class="cname">Ipsum</div>
+          <h3>Dolor sit amet</h3>
+          <ul><li>Lorem ipsum</li><li>Consectetur</li><li>Sed eiusmod</li></ul>
+        </div>
+        <div class="card-chapter">
+          <div class="num">03</div>
+          <div class="cname">Dolor</div>
+          <h3>Dolor sit amet</h3>
+          <ul><li>Lorem ipsum</li><li>Consectetur</li><li>Sed eiusmod</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CITA ===== -->
+  <section class="sg" id="cita">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">07</span><h2>Cita destacada</h2></div>
+    </div>
+    <div class="quote-block">
+      <div class="left">
+        <div class="mark">&ldquo;</div>
+        <div class="who">
+          <div class="av"><img src="img/case1.png" alt=""></div>
+          <b>Lorem Ipsum</b>
+          <span>Head of design, Lorem</span>
+        </div>
+      </div>
+      <div class="right">
+        <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. With new instruments.</blockquote>
+      </div>
+    </div>
+    <div class="wrap"><div class="sg-code" style="margin-top:14px">.quote-block — panel oscuro (autor) + panel claro (frase)</div></div>
+  </section>
+
+  <!-- ===== CINTA DE LOGOS ===== -->
+  <section class="sg" id="cinta">
+    <div class="wrap">
+      <div class="sg-label"><span class="n">08</span><h2>Cinta de logos</h2></div>
+      <p class="sg-note">Cinta en movimiento continuo; se pausa al pasar el ratón. Se duplica la imagen para el bucle infinito.</p>
+    </div>
+    <div class="marquee" aria-label="Portfolio">
+      <div class="track">
+        <img src="img/logos.png" alt="Logos" />
+        <img src="img/logos.png" alt="" aria-hidden="true" />
+      </div>
+    </div>
+    <div class="wrap"><div class="sg-code" style="margin-top:14px">.marquee > .track > img (×2)</div></div>
+  </section>
+
+  <footer class="sg-top" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <p class="mono" style="color:var(--gray-light)">LANAI · Sistema de diseño · ©2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>
